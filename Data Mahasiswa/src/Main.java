@@ -14,7 +14,7 @@ public class Main {
         daftar[3] = new Mahasiswa("Maya Putri", "290104", "Teknik Elektronika", 2.70);
         daftar[4] = new Mahasiswa("Hendra Saputra", "290105", "Manajemen", 3.00);
 
-        // Loop untuk menampilkan seluruh data beserta status kelulusan
+        // Loop untuk menampilkan seluruh data, predikat, dan status
         System.out.println("=== DATA MAHASISWA SEBELUM UPDATE ===");
         for (Mahasiswa m : daftar) {
             m.tampilkanInfo();
@@ -42,7 +42,7 @@ public class Main {
             double ipkBaru = input.nextDouble();
             target.updateIpk(ipkBaru);
 
-            // Tampilkan kembali data dan status setelah update
+            // Tampilkan kembali data, predikat, dan status setelah update
             System.out.println("\n=== DATA SETELAH UPDATE ===");
             target.tampilkanInfo();
             target.cekKelulusan();

@@ -13,7 +13,7 @@ public class Mahasiswa {
         setIpk(ipk); // lewat setter agar ikut divalidasi
     }
 
-    // Getter: untuk membaca nilai atribut dari luar kelas
+    // Getter
     public String getNama() { return nama; }
     public String getNim() { return nim; }
     public String getJurusan() { return jurusan; }
@@ -28,15 +28,6 @@ public class Mahasiswa {
         }
     }
 
-    // Method cekKelulusan: IPK >= 3.00 Lulus, selain itu Belum Lulus
-    public void cekKelulusan() {
-        if (ipk >= 3.00) {
-            System.out.println("Status  : Lulus");
-        } else {
-            System.out.println("Status  : Belum Lulus");
-        }
-    }
-
     // Method updateIpk: memperbarui IPK mahasiswa
     public void updateIpk(double ipkBaru) {
         if (ipkBaru >= 0.0 && ipkBaru <= 4.0) {
@@ -47,11 +38,34 @@ public class Mahasiswa {
         }
     }
 
-    // Method untuk menampilkan data mahasiswa
+    // Method cekKelulusan: IPK >= 3.00 Lulus, selain itu Belum Lulus
+    public void cekKelulusan() {
+        if (ipk >= 3.00) {
+            System.out.println("Status  : Lulus");
+        } else {
+            System.out.println("Status  : Belum Lulus");
+        }
+    }
+
+    // Method hitungPredikat: menentukan predikat akademik berdasarkan IPK
+    public String hitungPredikat() {
+        if (ipk >= 3.75) {
+            return "Dengan Pujian";
+        } else if (ipk >= 3.50) {
+            return "Sangat Memuaskan";
+        } else if (ipk >= 3.00) {
+            return "Memuaskan";
+        } else {
+            return "Perlu Perbaikan";
+        }
+    }
+
+    // Method tampilkanInfo: menampilkan data mahasiswa beserta predikat
     public void tampilkanInfo() {
         System.out.println("Nama    : " + nama);
         System.out.println("NIM     : " + nim);
         System.out.println("Jurusan : " + jurusan);
         System.out.println("IPK     : " + ipk);
+        System.out.println("Predikat: " + hitungPredikat());
     }
 }
